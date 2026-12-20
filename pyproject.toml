@@ -1,0 +1,27 @@
+[project]
+name = "whistleblower"
+version = "0.1.0"
+description = "Transcribe speech in audio and video files with Whisper, as text, subtitles or JSON"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "faster-whisper>=1.1,<2",
+    # faster-whisper 1.2.1 fails with PyAV 16 and newer ("unexpected keyword argument 'metadata_errors'")
+    "av>=11,<16",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+whistleblower = "whistleblower.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["whistleblower"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
